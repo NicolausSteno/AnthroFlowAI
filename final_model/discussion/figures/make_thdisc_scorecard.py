@@ -78,13 +78,13 @@ mB=pd.read_csv(os.path.join(OUTS, 'd3_calibration', 'wp9_multiplier.csv')).set_i
 iu=pd.read_csv(os.path.join(AN, 'wp9_intensity_of_use.csv')).iloc[0]
 sr=pd.read_csv(os.path.join(OUTS, 'd3_calibration', 'wp9_s_rho.csv')).iloc[0]
 net=[float(x) for x in re.search(r'net (-?[\d.]+) \[(-?[\d.]+), (-?[\d.]+)\]',cpv['measured']).groups()]
-CLS={'Confirmed':'#0072B2','Sign right, size wrong':'#56B4E9','Refined':'#E69F00','Contradicted':'#D55E00','Extension':'#7F7F7F'}
+CLS={'Confirmed':'#0072B2','Largely by identity':'#CC79A7','Analytic':'#009E73','Sign right, size wrong':'#56B4E9','Refined':'#E69F00','Contradicted':'#D55E00','Extension':'#7F7F7F'}
 def g(i,pat): return re.search(pat, ht.loc[i,'measured']).group(1)
 rows_a=[
- ('H3','Recovery loop collapses into one multiplier','Confirmed', f"slope {mB.slope_hl:.2f}, $R^2$ {mB.r2_median:.3f}"),
  ('H4','In-use and discard respond with opposite sign','Confirmed', 'Spearman '+g('H4',r'Spearman (-?[\d.]+)').replace('-','−')),
- ('H5','General-equilibrium amplification negligible','Confirmed', 'amplification '+g('H5',r'^([\d.]+)')),
  ('H11','Short-run closed form for $\\partial\\ln s/\\partial\\rho$','Confirmed', f"{sr.hl:.2f} vs {sr.ch1_short_run:.2f}"),
+ ('H3','Recovery loop collapses into one multiplier','Largely by identity', f"slope {mB.slope_hl:.2f}, $R^2$ {mB.r2_median:.3f}"),
+ ('H5','General-equilibrium amplification negligible','Analytic', 'amplification '+g('H5',r'^([\d.]+)')),
  ('H2','Faster growth dilutes recovery','Sign right, size wrong', f"net {net[0]:.2f}".replace('-','−')),
  ('H7','Intensity of use constant','Refined', f"elasticity {iu.hl:.2f}"),
  ('H1','Coefficients invariant to the economy','Contradicted', g('H1',r'^([\d.]+) of Ch1')+' of cells respond'),

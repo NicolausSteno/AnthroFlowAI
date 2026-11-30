@@ -1,0 +1,27 @@
+block,series,persistence,drift_linear,drift_log,drift_log_2001_2006,ar_only
+stock,Concentrate,15.0651,16.1304,16.0113,30.0337,
+stock,Refined,68.2096,75.9124,73.3165,83.3044,
+stock,In-Use,18.8649,8.6704,4.4459,1.0631,
+stock,Scrap,31.3478,29.3128,29.4938,31.8123,
+flow,concentrate_consumption,13.5778,5.7459,6.1082,,36.0173
+flow,refined_consumption,15.6881,5.9754,3.821,,19.1574
+flow,waelz_input,30.4803,20.8094,19.8854,,21.0561
+flow,direct_reuse_recycling,30.2437,21.9398,18.2394,,48.3631
+flow,end_of_life,20.4165,9.2327,2.8599,,7.1615
+flow,old_scrap_recovery,19.8068,13.4242,37.1959,,17.7153
+flow,waelz_recycling,31.6234,21.3109,19.4628,,20.5195
+flow,waelz_losses,22.4261,28.1636,33.4324,,23.0355
+flow,primary_refining,13.5778,5.6667,6.3204,,37.4176
+flow,refinery_losses,13.5778,8.2225,7.2899,,19.1304
+flow,total_products_into_use,15.8546,5.4463,1.653,,22.0599
+flow,inuse_inflow,14.8442,4.5444,1.9507,,21.086
+flow,dissipative_use,52.8263,41.669,25.5133,,70.8256
+flow,first_use_new_scrap,24.8333,14.1765,8.1647,,11.2448
+flow,first_use_losses,50.9824,43.2112,38.8427,,43.3546
+flow,end_use_new_scrap,22.9715,13.0343,8.1959,,15.3032
+flow,end_use_losses,26.6096,15.9179,9.6658,,15.8414
+family,all seventeen flows,24.7259,16.3818,14.6236,,26.4288
+family,excluding the Waelz route,23.9865,14.8719,12.5586,,27.477
+family,Waelz route only,28.1766,23.428,24.2602,,21.537
+family,four-stock mean,33.3718,32.5065,30.8169,36.5534,
+family,four-stock mean excluding Scrap,34.0465,33.5711,31.2579,38.1337,

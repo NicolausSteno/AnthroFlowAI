@@ -1,0 +1,35 @@
+[load_zinc_data] appended 5 extra exog columns: ['Precious metal index', 'Full metal real index', 'World Stock Market Capitalisation (% of GDP)', 'China Total Manufacturing Output', 'Population']
+
+=== zinc_colloc_v5 run: wp7_init ===
+[load_zinc_data] appended 5 extra exog columns: ['Precious metal index', 'Full metal real index', 'World Stock Market Capitalisation (% of GDP)', 'China Total Manufacturing Output', 'Population']
+
+[summary wp7_init]  Stage A  family means on TEST SET (2007–2019, n=13 obs; pinned=excl.; freerun (1980→) | testrun (2006→)):
+                                       -- freerun --           -- testrun --
+    family                         MAPE%    relRMSE%       MAPE%    relRMSE%
+    alphas                       90.657%    107.228%     90.657%    107.228%
+    taus                         16.453%     18.829%     16.453%     18.829%
+    stocks                      100.342%     71.787%     98.440%     68.340%
+    flows                        10.111%     12.977%     11.260%     13.720%
+                                                                      median         q1         q3
+quantity                                                                                          
+u_1981_Mt                                                          105.53383  105.50958  105.56115
+u_2019_Mt                                                          239.57204  236.35856  245.45168
+u_pc_1981_kg                                                        23.36408   23.35871   23.37013
+u_pc_2019_kg                                                        30.80004   30.38690   31.55594
+g_Y                                                                  0.03082    0.03082    0.03082
+n                                                                    0.01418    0.01418    0.01418
+g_u                                                                  0.02196    0.02148    0.02221
+g_s                                                                  0.02678    0.02616    0.02745
+dln_uY                                                              -0.00886   -0.00934   -0.00861
+dln_sY                                                              -0.00404   -0.00466   -0.00337
+dln_us                                                              -0.00498   -0.00540   -0.00451
+g_u_pc                                                               0.00778    0.00730    0.00803
+g_s_pc                                                               0.01261    0.01198    0.01327
+u/s over-full vs B_U(g_s obs)                                        1.09771        NaN        NaN
+years for u/s trend to absorb over-fullness vs B_U(g_s obs)         18.72873        NaN        NaN
+u/s over-full vs B_U(g_I obs)                                        1.16815        NaN        NaN
+years for u/s trend to absorb over-fullness vs B_U(g_I obs)         31.22473        NaN        NaN
+years from 2019 to 34 kg/cap at observed per-capita stock growth    12.70302        NaN        NaN
+years from 2019 to 80 kg/cap at observed per-capita stock growth   122.66898        NaN        NaN
+years from 2019 to 100 kg/cap at observed per-capita stock growth  151.34629        NaN        NaN
+years from 2019 to 200 kg/cap at observed per-capita stock growth  240.42612        NaN        NaN

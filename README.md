@@ -1,7 +1,7 @@
 # AnthroFlowAI — Chapter 5 – universal differential equation model of the global zinc cycle
 
 Code and results for the PhD thesis chapter on forecasting the global
-anthropogenic zinc cycle with universal differential equations (Chapter 5; Appendix K),
+anthropogenic zinc cycle with universal differential equations (Chapter 5; Appendix L),
 together with the computations and figures of the thesis Discussion (Chapter 6), which
 compares this model with the other three core chapters (see
 [Chapter 6 (Discussion)](#chapter-6-discussion)).
@@ -65,6 +65,7 @@ produced the masked copies.
 | `run_wp1b.py` | coefficient/stock compensation test |
 | `run_wp1c.py` | bias-variance decomposition of the coefficients |
 | `run_wp1f.py` | autoregressive (AR/ARX) comparator and its mass imbalance |
+| `reproducibility/ch5_drift_benchmark.py` | random walk with drift benchmark (Table 5.2, Drift column); recomputes persistence and AR-only as checks; needs `zinc_dataset.xlsx` and `analysis/wp1f_ar_orders.csv` |
 | `run_wp2a.py` | time-varying transfer matrix A(t) |
 | `run_wp2b.py` | eigenstructure of A(t) |
 | `run_wp2c.py` | eigenvalue sensitivity |
@@ -110,20 +111,24 @@ Clone both repositories next to `AnthroFlowAI/`, or set `MACRO_MATERIALS_DIR` an
 | Script | Thesis section | What it computes |
 |---|---|---|
 | `d3_wp9_calibration.py` | 6.1, Figure 6.1 | WP-9 re-scored at the current Chapter 2 calibration (gamma = 0.003, rho = 0.345), in a scratch copy; verdicts unchanged (`outputs/d3_calibration/`, `d3_calibration_deltas.csv`) |
-| `d12_copper_ratios.py` | 6.1, 6.2 | Chapter 4 copper matrix mapped onto the Chapter 2 parameters; compositional drift of rho; copper saturation and horizons |
-| `d14_growth_path.py` | 6.1 | observed zinc growth path against the intensity-sustainable path of Chapter 2 |
+| `d12_copper_ratios.py` | 6.1.3, 6.2; Appendix M | Chapter 4 copper matrix mapped onto the Chapter 2 parameters; compositional drift of rho; copper saturation and horizons |
+| `d14_growth_path.py` | 6.1.2, 6.1.5; Appendix M | observed zinc growth path against the intensity-sustainable path of Chapter 2 |
+| `d18_intensity_equilibrium.py` | 6.1.2 | decomposition of the decline in zinc intensity of use into throughput and stock-to-throughput parts; in-use stock per head and horizons (reads `d14_feasibility.csv`) |
 | `chi_growth_check.py` | 6.1.6 | growth-adjusted circularity chi(g) at the copper and zinc calibrations |
 | `ces_bottleneck.py`, `ces_bottleneck_path.py` | 6.1.6 | numerical check of the CES bottleneck growth rate |
-| `d5_timescale_ladder.py` | 6.2, Figure 6.2 | relaxation times of all four models on one axis |
-| `d5b_filling_checks.py` | 6.2 | saturation as the lag of a growing input; time in use per unit of input |
-| `d2_stability.py` | 6.3 | collection and the in-use mode in the three models; viability headroom on the measured zinc coefficients |
-| `d16_cycles.R`, `d16_summarise.R` | 6.4, Figure 6.3 | secondary share of supply and the copper price cycle in the fitted Chapter 3 model (128 lead-time runs plus variants) |
-| `figures/make_thdisc_*.py` | Figures 6.1-6.3 | the three Discussion figures, written to `PhD_Thesis/figures/discussion/` |
+| `d19_metal_gdp_share.py` | 6.1.6; Chapter 2 | value of world copper and zinc mine output as a share of world GDP, 1960-2021, its price co-movement and trends (USGS Data Series 140 and World Bank WDI, held in `discussion/inputs/`) |
+| `d5_timescale_ladder.py` | Appendix M, Figure M.1 (cited in 6.2) | relaxation times of all four models on one axis |
+| `d5b_filling_checks.py` | Appendix M | saturation as the lag of a growing input; time in use per unit of input |
+| `d2_stability.py` | 6.2 | collection and the in-use mode in the three models; viability headroom on the measured zinc coefficients |
+| `d16_cycles.R`, `d16_summarise.R` | 6.3, Figure 6.2 | secondary share of supply and the copper price cycle in the fitted Chapter 3 model (128 lead-time runs plus variants) |
+| `d20_h3_h11_identity.py` | 6.1.1 | share of the H3 and H11 responses carried by the throughput accounting (identity term, primary channel), per seed; reads the WP-9 caches `analysis/wp9/ch1_seed*.npz` |
+| `figures/make_thdisc_*.py` | Figures 6.1, 6.2 and M.1 | the three Discussion figures (scorecard, price cycles, timescale ladder), written to `PhD_Thesis/figures/discussion/` |
 
-The copper and macro computations (D5, D12, D16, CES, chi(g)) need no zinc data. D2, D3, D5b
-and D14 need the observed record, like the WP-9 drivers they build on: `zinc_dataset.xlsx`,
+The copper and macro computations (D5, D12, D16, D19, CES, chi(g)) need no zinc data. D2, D3, D5b,
+D14, D18 and D20 need the observed record, like the WP-9 drivers they build on: `zinc_dataset.xlsx`,
 the restored analysis files (`restore_observed.py --xlsx`) and the WP-9 caches
-(`python run_wp9.py --all`); run them with `WITH_ZINC_RECORD=1 bash discussion/run_discussion.sh`.
+(`python run_wp9.py --all`); run them with `WITH_ZINC_RECORD=1 bash discussion/run_discussion.sh`
+(D20 is run separately: `python discussion/d20_h3_h11_identity.py`).
 Their year-by-year, per-seed tables (`d2_*_by_seed_year.csv`, `d14_per_seed.csv`) contain the
 fabrication-loss share, which is pinned to observed transfer shares, and are not published; every
 summary the thesis quotes is. All published outputs were regenerated with these scripts and match
